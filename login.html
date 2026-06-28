@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Log In</title>
+
+    
+    <style>
+        
+            
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 30%;
+            margin: 10px;
+            
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 5px;
+            margin-bottom: 10px;
+            box-sizing: 100px;
+           
+        }
+
+        button {
+            background-color: #3a6cf4;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index 2.html" class="logo"> Be Educated</a>
+        <nav class="navigation">
+            <a href="#services">Services</a>
+            <a href="#projects">projects</a>
+            <a href="#contact">Contact</a>
+             
+            <a href="login.html">Log In</a>
+
+        </nav>
+    </header>
+    
+    
+    
+
+    <section class="login">
+        
+        <h2> Welcome!</h2>
+        <form id="loginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" pattern="[A-Za-z]+" required>
+            <br>
+            <small>Only characters are allowed</small>
+    
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" pattern="[0-9#*$]+" required>
+            <br>
+            <small>Only numbers, #, $, and * are allowed</small>
+            <br>
+           
+            <a href="start.html"><button type="button" onclick="login()">Login</button></a>
+      
+        </form>
+    
+        
+    <script>
+        function login() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+
+            var usernamePattern = /^[A-Za-z]+$/;
+            var passwordPattern = /^[0-9#*$]+$/;
+
+            if (usernamePattern.test(username) && passwordPattern.test(password)) {
+                document.cookie = "username=" + encodeURIComponent(username) + "; expires=Thu, 18 Dec 2025 12:00:00 UTC; path=/";
+                alert("Login successful!");
+            } else {
+                alert("Invalid username or password format");
+            }
+        }
+    </script>
+
+    </section>
+    <footer class="footer"> 
+        <p class="footer-title"> Copyrights @ <span> 2024 Be Educated</span></p>
+        <div class="social-icons">
+            <a href="https://jo.linkedin.com/in/zaid-jehad-022ba9279"><i class="fab fa-linkedin-in"></i> </a>
+            <a href="https://www.snapchat.com/ar"><i class="fab fa-snapchat"></i></a>
+            <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+
+</body>
+</html>
